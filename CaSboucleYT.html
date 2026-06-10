@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestion de boucle muette pour les jambes en coton.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Jambes en Coton - Boucle</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: rgba(26, 26, 26, 0.85);
+            --accent-color: #ff6666;
+            --accent-hover: #ff9999;
+            --text-color: #e0e0e0;
+            --text-muted: #888888;
+            --border-color: #333333;
+            --glow-color: rgba(139, 0, 0, 0.4);
+            --danger-color: #eb0400;
+            --btn-primary-bg: linear-gradient(135deg, #8b0000 0%, #a00000 100%);
+            --btn-primary-hover: linear-gradient(135deg, #a00000 0%, #c00000 100%);
+            --btn-primary-border: #660000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(139, 0, 0, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(20, 20, 30, 0.4) 0px, transparent 50%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 10px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1550px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                grid-template-columns: 480px 1fr;
+            }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .panel:hover {
+            border-color: #8b0000;
+            box-shadow: 0 8px 32px rgba(139, 0, 0, 0.3);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            background: rgba(14, 14, 16, 0.8);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: none;
+            transition: all 0.3s ease;
+            white-space: pre;
+            overflow-x: auto;
+            word-wrap: normal;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--glow-color);
+        }
+
+        .buttons-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--btn-primary-bg);
+            color: white;
+            border: 1px solid var(--btn-primary-border);
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: var(--btn-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--glow-color);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+
+        button.secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent-hover);
+            box-shadow: none;
+        }
+
+        .playback-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .obs-toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 15px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .obs-toggle-container label {
+            font-size: 0.85rem;
+            color: var(--text-color);
+            cursor: pointer;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .obs-toggle-container input[type="checkbox"] {
+            cursor: pointer;
+            accent-color: var(--accent-color);
+            width: 16px;
+            height: 16px;
+        }
+
+        .playlist-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .playlist-header {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .playlist-list {
+            max-height: 200px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 5px;
+        }
+
+        /* Scrollbar styling */
+        .playlist-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .playlist-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .playlist-list::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        .playlist-list::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: rgba(14, 14, 16, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .playlist-item.active {
+            border-color: var(--accent-color);
+            background: rgba(139, 0, 0, 0.2);
+        }
+
+        .playlist-item .index {
+            font-weight: 700;
+            color: var(--accent-color);
+            min-width: 20px;
+        }
+
+        .playlist-item .video-title {
+            font-family: inherit;
+            color: var(--text-color);
+            flex-grow: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 0.9rem;
+        }
+
+        .badge-piped {
+            background: #8b0000;
+            color: #ff9999;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            border: 1px solid #660000;
+            text-transform: uppercase;
+            vertical-align: middle;
+            display: inline-block;
+        }
+
+        .playlist-item .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .playlist-item.active .status-dot {
+            background: var(--accent-color);
+            box-shadow: 0 0 8px var(--accent-color);
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .viewer-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            min-height: 450px;
+            transition: all 0.3s ease;
+        }
+
+        .viewer-container:hover {
+            border-color: #8b0000;
+            box-shadow: 0 8px 32px rgba(139, 0, 0, 0.3);
+        }
+
+        .player-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 0; /* Angles droits pour ne pas couper la vidéo */
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .player-wrapper.active-player {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 25px var(--glow-color);
+        }
+
+        /* Mode OBS / Sans bordures */
+        body.hide-player-frame .player-wrapper,
+        body.is-obs .player-wrapper {
+            border-color: transparent !important;
+            box-shadow: none !important;
+        }
+
+        #player {
+            width: 100%;
+            height: 100%;
+        }
+
+        .status-bar {
+            margin-top: 20px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(14, 14, 16, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 20px;
+        }
+
+        .status-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #status {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            text-shadow: 0 0 5px rgba(255, 102, 102, 0.3);
+        }
+
+        /* Banner d'avertissement HTTP */
+        .origin-warning {
+            background: rgba(235, 4, 0, 0.1);
+            border: 1px solid rgba(235, 4, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #ff8080;
+            text-align: left;
+            display: none;
+            width: 100%;
+            max-width: 1550px;
+            box-shadow: 0 4px 15px rgba(235, 4, 0, 0.1);
+        }
+
+        .origin-warning h3 {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ff4d4d;
+        }
+
+        .origin-warning code {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #efeff1;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Régie Jambes en Coton</h1>
+        <p>Boucle muette automatique</p>
+    </header>
+
+    <!-- Warning banner for file:// protocol -->
+    <div id="origin-warning" class="origin-warning">
+        <h3>⚠️ Problème de protocole détecté (file://)</h3>
+        <p>
+            Fichier ouvert depuis l'explorateur de fichiers.
+            YouTube bloque l'initialisation du lecteur (<strong>Erreur 153</strong>)
+            lorsque la page n'est pas lancé depuis un serveur.
+        </p>
+        <p style="margin-top: 10px;">
+            <strong>Pour résoudre le problème :</strong> lancez un serveur local dans le dossier de ce projet avec la
+            commande :
+            <br><br>
+            <code>python3 -m http.server 8888</code>
+            <br><br>
+            Puis ouvrez l'adresse suivante dans votre navigateur :
+            <a href="http://localhost:8888/CaSboucleYT.html"
+                style="color: var(--accent-color); text-decoration: underline;">http://localhost:8888/CaSboucleYT.html</a>
+        </p>
+    </div>
+
+    <main class="container">
+        <!-- Control Panel -->
+        <section class="panel">
+            <div class="input-group">
+                <label for="links">URLs des vidéos YouTube</label>
+                <textarea id="links" placeholder="Collez vos liens ici, un lien par ligne"></textarea>
+            </div>
+
+            <button onclick="chargerPlaylist()">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M11.5 6.027a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zm-1.5 1.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zm2.5-.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zm-1.5 1.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z" />
+                    <path
+                        d="M12 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM4 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H4z" />
+                    <path d="M9 13A3 3 0 1 0 9 7a3 3 0 0 0 0 6zm0-1a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" />
+                </svg>
+                Charger la Playlist
+            </button>
+
+            <!-- Playlist items visual representation -->
+            <div class="playlist-section">
+                <div class="playlist-header">Playlist en cours</div>
+                <div id="playlist-items" class="playlist-list">
+                    <div class="playlist-item"
+                        style="justify-content: center; color: var(--text-muted); font-style: italic;">
+                        Aucune vidéo chargée
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Player and Status -->
+        <section class="viewer-container">
+            <div id="player-wrapper" class="player-wrapper">
+                <div id="player"></div>
+            </div>
+
+            <div class="playback-controls">
+                <button class="secondary" onclick="videoPrecedente()">
+                    ⏮️ Précédent
+                </button>
+                <button class="secondary" onclick="videoSuivante()">
+                    Suivant ⏭️
+                </button>
+            </div>
+
+            <div class="obs-toggle-container">
+                <input type="checkbox" id="obs-mode" onchange="toggleObsMode(this.checked)">
+                <label for="obs-mode">Masquer le cadre du lecteur (Mode OBS)</label>
+            </div>
+
+            <div class="status-bar">
+                <span class="status-title">Statut régie :</span>
+                <span id="status">En attente...</span>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Diagnostic protocole file://
+        if (window.location.protocol === 'file:') {
+            document.getElementById('origin-warning').style.display = 'block';
+        }
+
+        // Chargement de l'API YouTube
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var player;
+        var videoIds = [];
+        var videoTitles = {}; // Stocke les titres des vidéos : id -> titre
+        var videoRequiresPiped = {}; // Stocke si la vidéo nécessite le lecteur alternatif Piped
+        var currentIndex = 0;
+        var isFirstPlay = true;
+
+        function onYouTubeIframeAPIReady() {
+            // L'API est prête
+        }
+
+        function extractVideoId(url) {
+            var regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            var match = url.match(regExp);
+            return (match && match[2].length == 11) ? match[2] : null;
+        }
+
+        function fetchTitleJSONP(id) {
+            var callbackName = 'yt_callback_' + id;
+            window[callbackName] = function (data) {
+                if (data && data.title && !data.error) {
+                    videoTitles[id] = data.title;
+                    videoRequiresPiped[id] = false;
+                } else {
+                    // Si oembed / noembed a échoué ou contient une erreur, elle est probablement restreinte
+                    videoTitles[id] = (data && data.title) ? data.title : id;
+                    videoRequiresPiped[id] = true;
+                }
+                renderPlaylist();
+                delete window[callbackName];
+                var scriptEl = document.getElementById(callbackName);
+                if (scriptEl) scriptEl.parentNode.removeChild(scriptEl);
+            };
+
+            var script = document.createElement('script');
+            script.id = callbackName;
+            script.src = "https://noembed.com/embed?url=https%3A//www.youtube.com/watch%3Fv%3D" + id + "&callback=" + callbackName;
+            document.body.appendChild(script);
+        }
+
+        function chargerPlaylist() {
+            var text = document.getElementById('links').value;
+            var lines = text.split('\n');
+            videoIds = [];
+            for (var i = 0; i < lines.length; i++) {
+                var id = extractVideoId(lines[i].trim());
+                if (id) {
+                    videoIds.push(id);
+                    if (!videoTitles[id]) {
+                        videoTitles[id] = "Chargement du titre...";
+                        videoRequiresPiped[id] = false; // Par défaut on tente YouTube
+                        fetchTitleJSONP(id);
+                    }
+                }
+            }
+            if (videoIds.length > 0) {
+                currentIndex = 0;
+                isFirstPlay = true;
+
+                // Mettre à jour l'affichage de la playlist
+                renderPlaylist();
+
+                lancerVideo(videoIds[currentIndex]);
+            } else {
+                alert("Aucune URL YouTube valide trouvée !");
+            }
+        }
+
+        function renderPlaylist() {
+            var container = document.getElementById('playlist-items');
+            if (!container) return;
+            container.innerHTML = '';
+            videoIds.forEach(function (id, idx) {
+                var title = videoTitles[id] || id;
+                var isPiped = videoRequiresPiped[id];
+                var badgeHtml = isPiped ? ' <span class="badge-piped" title="Cette vidéo bloque l\'intégration standard et sera lue via Piped">Piped</span>' : '';
+                var item = document.createElement('div');
+                item.className = 'playlist-item' + (idx === currentIndex ? ' active' : '');
+                item.id = 'playlist-item-' + idx;
+                item.innerHTML = `
+                    <span class="index">${idx + 1}</span>
+                    <span class="video-title" title="${id}">${title}${badgeHtml}</span>
+                    <div class="status-dot"></div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function updatePlaylistHighlight() {
+            for (var i = 0; i < videoIds.length; i++) {
+                var item = document.getElementById('playlist-item-' + i);
+                if (item) {
+                    if (i === currentIndex) {
+                        item.classList.add('active');
+                        // Faire défiler l'élément actif dans le conteneur
+                        item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    } else {
+                        item.classList.remove('active');
+                    }
+                }
+            }
+        }
+
+        function updateTitleFromPlayer() {
+            if (player && player.getVideoData) {
+                var data = player.getVideoData();
+                if (data && data.title && data.video_id) {
+                    var id = data.video_id;
+                    if (videoTitles[id] !== data.title && data.title !== "") {
+                        videoTitles[id] = data.title;
+                        renderPlaylist();
+                    }
+                }
+            }
+        }
+
+        function lancerVideoPiped(id) {
+            if (player) {
+                try {
+                    player.destroy();
+                } catch (e) {}
+                player = null;
+            }
+            var wrapper = document.getElementById('player-wrapper');
+            wrapper.innerHTML = `<iframe id="player" src="https://piped.video/embed/${id}?playerAutoPlay=true" width="100%" height="100%" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+            document.getElementById('status').innerText = "Lecture via Piped (Intégration YouTube bloquée) - Boucle gérée par le lecteur";
+        }
+
+        function remplacerParYouTubePlayer() {
+            var wrapper = document.getElementById('player-wrapper');
+            var playerEl = document.getElementById('player');
+            if (!playerEl || (playerEl.tagName.toLowerCase() === 'iframe' && !player)) {
+                wrapper.innerHTML = `<div id="player"></div>`;
+            }
+        }
+
+        function lancerVideo(id) {
+            var playerWrapper = document.getElementById('player-wrapper');
+            if (playerWrapper) playerWrapper.classList.add('active-player');
+
+            updatePlaylistHighlight();
+
+            if (videoRequiresPiped[id]) {
+                lancerVideoPiped(id);
+                return;
+            }
+
+            remplacerParYouTubePlayer();
+            document.getElementById('status').innerText = "Visualisation du trailer avec le son";
+
+            if (!player) {
+                player = new YT.Player('player', {
+                    height: '100%',
+                    width: '100%',
+                    videoId: id,
+                    playerVars: {
+                        'autoplay': 1,
+                        'controls': 1,
+                        'origin': window.location.origin === 'null' ? 'http://localhost' : window.location.origin
+                    },
+                    events: {
+                        'onReady': onPlayerReady,
+                        'onStateChange': onPlayerStateChange,
+                        'onError': onPlayerError
+                    }
+                });
+            } else {
+                player.unMute();
+                player.loadVideoById(id);
+            }
+        }
+
+        function onPlayerError(event) {
+            var id = videoIds[currentIndex];
+            // 101 et 150 : Intégration interdite par l'auteur de la vidéo
+            if (event.data === 101 || event.data === 150) {
+                console.warn("L'intégration YouTube standard a échoué pour " + id + ". Basculement vers Piped...");
+                videoRequiresPiped[id] = true;
+                renderPlaylist();
+                lancerVideoPiped(id);
+            } else {
+                document.getElementById('status').innerText = "Erreur du lecteur YouTube (code " + event.data + ")";
+            }
+        }
+
+        function onPlayerReady(event) {
+            updateTitleFromPlayer();
+        }
+
+        function onPlayerStateChange(event) {
+            updateTitleFromPlayer();
+            // Quand la vidéo se termine (State 0 = ENDED)
+            if (event.data == YT.PlayerState.ENDED) {
+                if (isFirstPlay) {
+                    // Première fois qu'elle se termine : on coupe le son et on boucle
+                    isFirstPlay = false;
+                    document.getElementById('status').innerText = "Mode discussion : boucle infinie (Muet)";
+                    player.mute();
+                    player.playVideo();
+                } else {
+                    // Les fois suivantes : on se contente de relancer au début (toujours muet)
+                    player.seekTo(0);
+                    player.playVideo();
+                }
+            }
+        }
+
+        function videoPrecedente() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                isFirstPlay = true;
+                lancerVideo(videoIds[currentIndex]);
+            } else {
+                alert("Vous êtes déjà sur la première vidéo !");
+            }
+        }
+
+        function videoSuivante() {
+            currentIndex++;
+            if (currentIndex < videoIds.length) {
+                isFirstPlay = true;
+                lancerVideo(videoIds[currentIndex]);
+            } else {
+                document.getElementById('status').innerText = "Fin de la playlist !";
+                var playerWrapper = document.getElementById('player-wrapper');
+                if (playerWrapper) playerWrapper.classList.remove('active-player');
+                alert("Fin de la playlist !");
+            }
+        }
+
+        // Détection automatique OBS Studio
+        if (window.obsstudio || navigator.userAgent.includes('OBS')) {
+            document.body.classList.add('is-obs');
+            var obsCheckbox = document.getElementById('obs-mode');
+            if (obsCheckbox) {
+                obsCheckbox.checked = true;
+            }
+        }
+
+        // Gestion du mode OBS manuel
+        function toggleObsMode(enabled) {
+            if (enabled) {
+                document.body.classList.add('hide-player-frame');
+                localStorage.setItem('obs-mode', 'true');
+            } else {
+                document.body.classList.remove('hide-player-frame');
+                localStorage.removeItem('obs-mode');
+            }
+        }
+
+        // Restaurer l'état au chargement de la page
+        (function() {
+            var savedObsMode = localStorage.getItem('obs-mode');
+            if (savedObsMode === 'true') {
+                document.body.classList.add('hide-player-frame');
+                var obsCheckbox = document.getElementById('obs-mode');
+                if (obsCheckbox) {
+                    obsCheckbox.checked = true;
+                }
+            }
+        })();
+    </script>
+</body>
+
+</html>
